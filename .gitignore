@@ -1,0 +1,16 @@
+﻿# Generated Windows binaries
+build/windows/*.exe
+nul.exe
+
+# Network capture files
+*.etl
+*.pcap
+*.pcapng
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
