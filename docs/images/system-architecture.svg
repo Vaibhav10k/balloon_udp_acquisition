@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">HAB UDP acquisition system architecture</title>
+  <desc id="desc">A synthetic sender feeds a Raspberry Pi receiver, which validates and stores raw packets on NVMe.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#52677d"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:26px;font-weight:700}.group{font-size:18px;font-weight:700}.label{font-size:15px;font-weight:600}.small{font-size:13px}.box{fill:#fff;stroke:#9fb3c8;stroke-width:2}.blue{fill:#eaf2ff;stroke:#3973c6}.teal{fill:#e7f5f1;stroke:#258477}.amber{fill:#fff4dc;stroke:#c88719}.line{stroke:#52677d;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="650" fill="#f5f8fb"/>
+  <text x="600" y="42" text-anchor="middle" class="title">HAB UDP Acquisition and Mission Storage</text>
+  <rect x="35" y="75" width="340" height="490" rx="18" fill="#edf3fb" stroke="#c5d3e0"/>
+  <text x="205" y="108" text-anchor="middle" class="group">Windows / Linux sender</text>
+  <rect x="83" y="135" width="244" height="76" rx="12" class="box blue"/>
+  <text x="205" y="167" text-anchor="middle" class="label">Deterministic sample generator</text>
+  <text x="205" y="189" text-anchor="middle" class="small">portable seeded test bytes</text>
+  <path d="M205 212 V238" class="line"/>
+  <rect x="83" y="244" width="244" height="66" rx="12" class="box blue"/>
+  <text x="205" y="283" text-anchor="middle" class="label">Packet builder</text>
+  <path d="M205 311 V337" class="line"/>
+  <rect x="83" y="343" width="244" height="66" rx="12" class="box blue"/>
+  <text x="205" y="382" text-anchor="middle" class="label">UDP sender</text>
+  <text x="205" y="459" text-anchor="middle" class="small">1,042-byte application datagram</text>
+  <text x="205" y="482" text-anchor="middle" class="small">18-byte provisional header + 1,024-byte payload</text>
+  <rect x="430" y="264" width="230" height="104" rx="16" fill="#fff" stroke="#9fb3c8" stroke-width="2"/>
+  <text x="545" y="302" text-anchor="middle" class="group">Ethernet / UDP</text>
+  <text x="545" y="329" text-anchor="middle" class="small">transport headers are not stored</text>
+  <path d="M328 376 H427" class="line"/>
+  <path d="M662 316 H713" class="line"/>
+  <rect x="705" y="75" width="460" height="490" rx="18" fill="#edf7f5" stroke="#b9d8d2"/>
+  <text x="935" y="108" text-anchor="middle" class="group">Raspberry Pi 5 receiver</text>
+  <rect x="755" y="135" width="360" height="64" rx="12" class="box teal"/>
+  <text x="935" y="174" text-anchor="middle" class="label">UDP receiver</text>
+  <path d="M935 200 V226" class="line"/>
+  <rect x="755" y="232" width="360" height="64" rx="12" class="box teal"/>
+  <text x="935" y="271" text-anchor="middle" class="label">Exact datagram-length validation</text>
+  <path d="M935 297 V323" class="line"/>
+  <rect x="755" y="329" width="360" height="74" rx="12" class="box teal"/>
+  <text x="935" y="359" text-anchor="middle" class="label">Mission storage</text>
+  <text x="935" y="383" text-anchor="middle" class="small">manager sequence + opaque raw records</text>
+  <path d="M935 404 V430" class="line"/>
+  <rect x="755" y="436" width="360" height="94" rx="12" class="box amber"/>
+  <text x="935" y="464" text-anchor="middle" class="label">Chunk writer / rotation</text>
+  <text x="935" y="486" text-anchor="middle" class="small">explicit synchronization · SHA-256</text>
+  <text x="935" y="509" text-anchor="middle" class="small">atomic mission manifest updates</text>
+  <path d="M662 316 H690 V167 H752" class="line"/>
+  <path d="M935 532 V585" class="line"/>
+  <rect x="755" y="590" width="360" height="44" rx="12" fill="#e8edf3" stroke="#8798aa" stroke-width="2"/>
+  <text x="935" y="618" text-anchor="middle" class="label">NVMe mission-data storage</text>
+</svg>

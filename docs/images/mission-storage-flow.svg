@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">Mission storage flow</title>
+  <desc id="desc">Mission allocation and initialization lead to packet validation, sequence assignment, chunk capacity handling, raw packet writing, synchronization, digest calculation, manifest update, and clean shutdown.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#52677d"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:26px;font-weight:700}.label{font-size:15px;font-weight:700}.small{font-size:12px}.box{fill:#fff;stroke:#8da3b8;stroke-width:2}.blue{fill:#eaf2ff;stroke:#3973c6}.teal{fill:#e7f5f1;stroke:#258477}.amber{fill:#fff4dc;stroke:#c88719}.line{stroke:#52677d;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="720" fill="#f5f8fb"/>
+  <text x="600" y="44" text-anchor="middle" class="title">Mission lifecycle and storage flow</text>
+  <rect x="80" y="86" width="270" height="76" rx="14" class="box blue"/>
+  <text x="215" y="117" text-anchor="middle" class="label">Reserve mission ID</text><text x="215" y="140" text-anchor="middle" class="small">persistent high-water mark</text>
+  <path d="M351 124 H414" class="line"/>
+  <rect x="424" y="86" width="300" height="76" rx="14" class="box blue"/>
+  <text x="574" y="117" text-anchor="middle" class="label">Initialize mission</text><text x="574" y="140" text-anchor="middle" class="small">create directory and initial manifest</text>
+  <path d="M574 163 V199 H150 V226" class="line"/>
+  <rect x="35" y="236" width="235" height="82" rx="14" class="box teal"/>
+  <text x="152" y="270" text-anchor="middle" class="label">Validate datagram</text><text x="152" y="294" text-anchor="middle" class="small">accept exactly 1,042 bytes</text>
+  <path d="M271 277 H315" class="line"/>
+  <rect x="325" y="236" width="235" height="82" rx="14" class="box teal"/>
+  <text x="442" y="270" text-anchor="middle" class="label">Assign receive sequence</text><text x="442" y="294" text-anchor="middle" class="small">manager metadata; not packet bytes</text>
+  <path d="M561 277 H605" class="line"/>
+  <rect x="615" y="236" width="235" height="82" rx="14" class="box amber"/>
+  <text x="732" y="270" text-anchor="middle" class="label">Check chunk capacity</text><text x="732" y="294" text-anchor="middle" class="small">rotate before write if needed</text>
+  <path d="M851 277 H895" class="line"/>
+  <rect x="905" y="236" width="235" height="82" rx="14" class="box teal"/>
+  <text x="1022" y="270" text-anchor="middle" class="label">Write raw packet</text><text x="1022" y="294" text-anchor="middle" class="small">one complete, unchanged record</text>
+  <path d="M1022 319 V387" class="line"/>
+  <rect x="905" y="398" width="235" height="82" rx="14" class="box blue"/>
+  <text x="1022" y="432" text-anchor="middle" class="label">Explicit synchronization</text><text x="1022" y="456" text-anchor="middle" class="small">scheduled outside receive/write</text>
+  <path d="M904 439 H861" class="line"/>
+  <rect x="615" y="398" width="235" height="82" rx="14" class="box teal"/>
+  <text x="732" y="432" text-anchor="middle" class="label">Calculate SHA-256</text><text x="732" y="456" text-anchor="middle" class="small">eligible inactive chunk only</text>
+  <path d="M614 439 H571" class="line"/>
+  <rect x="325" y="398" width="235" height="82" rx="14" class="box amber"/>
+  <text x="442" y="432" text-anchor="middle" class="label">Atomic manifest update</text><text x="442" y="456" text-anchor="middle" class="small">digest recorded after replace</text>
+  <path d="M324 439 H281" class="line"/>
+  <rect x="35" y="398" width="235" height="82" rx="14" class="box blue"/>
+  <text x="152" y="432" text-anchor="middle" class="label">Clean shutdown</text><text x="152" y="456" text-anchor="middle" class="small">finalize, then mark closed</text>
+  <rect x="35" y="540" width="1105" height="90" rx="14" fill="#fff4dc" stroke="#c88719" stroke-width="2"/>
+  <text x="60" y="574" class="label">Failure behavior</text>
+  <text x="60" y="601" class="small">Rotation does not sync automatically; inactive chunks become digest-eligible after successful sync. Preserve files on error and do not claim clean close.</text>
+</svg>

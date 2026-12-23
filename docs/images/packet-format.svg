@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="510" viewBox="0 0 1200 510" role="img" aria-labelledby="title desc">
+  <title id="title">HAB application packet format</title>
+  <desc id="desc">A 1,042-byte packet containing a provisional 18-byte header and a 1,024-byte payload, with the documented provisional offsets.</desc>
+  <defs><style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:26px;font-weight:700}.head{font-size:16px;font-weight:700}.label{font-size:14px;font-weight:600}.small{font-size:12px}.muted{fill:#52677d}.field{fill:#eaf2ff;stroke:#3973c6;stroke-width:2}.payload{fill:#e7f5f1;stroke:#258477;stroke-width:2}.warning{fill:#fff4dc;stroke:#c88719;stroke-width:2}
+  </style></defs>
+  <rect width="1200" height="510" fill="#f5f8fb"/>
+  <text x="600" y="46" text-anchor="middle" class="title">Application datagram · 1,042 bytes total</text>
+  <rect x="70" y="90" width="1060" height="88" rx="12" fill="#fff" stroke="#9fb3c8" stroke-width="2"/>
+  <rect x="70" y="90" width="190" height="88" rx="12" class="field"/>
+  <rect x="260" y="90" width="190" height="88" class="field"/>
+  <rect x="450" y="90" width="190" height="88" class="field"/>
+  <rect x="640" y="90" width="190" height="88" class="field"/>
+  <rect x="830" y="90" width="190" height="88" class="field"/>
+  <rect x="1020" y="90" width="110" height="88" rx="12" class="payload"/>
+  <text x="165" y="125" text-anchor="middle" class="head">Spec code</text><text x="165" y="151" text-anchor="middle" class="small">2 bytes</text>
+  <text x="355" y="125" text-anchor="middle" class="head">Packet counter</text><text x="355" y="151" text-anchor="middle" class="small">4 bytes</text>
+  <text x="545" y="125" text-anchor="middle" class="head">TS counter</text><text x="545" y="151" text-anchor="middle" class="small">4 bytes</text>
+  <text x="735" y="125" text-anchor="middle" class="head">PPS counter</text><text x="735" y="151" text-anchor="middle" class="small">4 bytes</text>
+  <text x="925" y="125" text-anchor="middle" class="head">ID characterization</text><text x="925" y="151" text-anchor="middle" class="small">4 bytes</text>
+  <text x="1075" y="125" text-anchor="middle" class="head">Payload</text><text x="1075" y="151" text-anchor="middle" class="small">1,024 B</text>
+  <path d="M70 195 V210 H1020 V195" fill="none" stroke="#3973c6" stroke-width="2"/>
+  <text x="545" y="235" text-anchor="middle" class="label">18-byte header · offsets 0–17</text>
+  <path d="M1020 195 V210 H1130 V195" fill="none" stroke="#258477" stroke-width="2"/>
+  <text x="1075" y="235" text-anchor="middle" class="label">starts at 18</text>
+  <text x="70" y="278" class="small muted">Byte ranges (all header fields are provisional):</text>
+  <text x="70" y="307" class="label">0–1</text><text x="155" y="307" class="small">specification code</text>
+  <text x="330" y="307" class="label">2–5</text><text x="415" y="307" class="small">packet counter</text>
+  <text x="590" y="307" class="label">6–9</text><text x="675" y="307" class="small">TS counter</text>
+  <text x="820" y="307" class="label">10–13</text><text x="910" y="307" class="small">PPS counter</text>
+  <text x="70" y="340" class="label">14–17</text><text x="155" y="340" class="small">ID characterization</text>
+  <text x="330" y="340" class="label">18–1041</text><text x="415" y="340" class="small">payload (provisionally 256 × 4-byte values)</text>
+  <rect x="70" y="376" width="1060" height="82" rx="12" class="warning"/>
+  <text x="95" y="407" class="head">PROVISIONAL — confirm against the FPGA wire specification</text>
+  <text x="95" y="434" class="small">Byte order, counter meaning, timestamps, payload encoding/scaling, and channel mapping are not established.</text>
+</svg>

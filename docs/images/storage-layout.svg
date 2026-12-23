@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" role="img" aria-labelledby="title desc">
+  <title id="title">Mission storage directory layout</title>
+  <desc id="desc">The storage root contains sequential mission directories, each with a manifest and one or more binary chunk files.</desc>
+  <defs><style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#17324d}.title{font-size:26px;font-weight:700}.root{font-size:20px;font-weight:700}.folder{font-size:17px;font-weight:700}.file{font-size:15px}.note{font-size:13px;fill:#52677d}.rootbox{fill:#edf3fb;stroke:#3973c6;stroke-width:2}.mission{fill:#fff;stroke:#8da3b8;stroke-width:2}.manifest{fill:#fff4dc;stroke:#c88719;stroke-width:2}.chunk{fill:#e7f5f1;stroke:#258477;stroke-width:2}.line{stroke:#71869b;stroke-width:2;fill:none}
+  </style></defs>
+  <rect width="1000" height="560" fill="#f5f8fb"/>
+  <text x="500" y="48" text-anchor="middle" class="title">Mission storage layout</text>
+  <rect x="62" y="86" width="280" height="72" rx="14" class="rootbox"/>
+  <text x="202" y="130" text-anchor="middle" class="root">/data/balloon/</text>
+  <path d="M202 159 V194 M202 194 H455 M202 194 H455" class="line"/>
+  <path d="M455 194 V220 M455 194 H755 V220" class="line"/>
+  <rect x="350" y="220" width="300" height="282" rx="14" class="mission"/>
+  <text x="500" y="254" text-anchor="middle" class="folder">mission_000001/</text>
+  <rect x="384" y="278" width="232" height="52" rx="10" class="manifest"/>
+  <text x="500" y="310" text-anchor="middle" class="file">mission_manifest.tsv</text>
+  <rect x="384" y="346" width="232" height="52" rx="10" class="chunk"/>
+  <text x="500" y="378" text-anchor="middle" class="file">mission_000001_chunk_000001.bin</text>
+  <rect x="384" y="414" width="232" height="52" rx="10" class="chunk"/>
+  <text x="500" y="446" text-anchor="middle" class="file">mission_000001_chunk_000002.bin</text>
+  <text x="500" y="487" text-anchor="middle" class="note">each record is exactly 1,042 raw bytes</text>
+  <rect x="700" y="220" width="250" height="220" rx="14" class="mission"/>
+  <text x="825" y="254" text-anchor="middle" class="folder">mission_000002/</text>
+  <rect x="709" y="278" width="232" height="52" rx="10" class="manifest"/>
+  <text x="825" y="310" text-anchor="middle" class="file">mission_manifest.tsv</text>
+  <rect x="709" y="346" width="232" height="52" rx="10" class="chunk"/>
+  <text x="825" y="378" text-anchor="middle" class="file">mission_000002_chunk_000001.bin</text>
+  <text x="825" y="425" text-anchor="middle" class="note">mission IDs are not reused</text>
+  <text x="62" y="530" class="note">The Linux storage root must already exist. Chunk creation is lazy; a new mission initially has its manifest and no chunk file.</text>
+</svg>
